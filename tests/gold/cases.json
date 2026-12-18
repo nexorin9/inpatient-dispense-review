@@ -1,0 +1,3158 @@
+{
+  "_meta": {
+    "说明": "住院药房发药用药合规复核 · 金标准夹具（人工逐条标注，非规则生成器产出）",
+    "总数": 64,
+    "住院手写例": 54,
+    "种子锚点": 10,
+    "负样本占比": 0.5781,
+    "字段完整率": 1.0,
+    "标注来源": {
+      "住院手写例": "人工手写标注 · 待院内药师复核",
+      "种子": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）"
+    },
+    "评分口径": "precision/recall/拒判率只用 scoring_scope=inpatient 的 54 例；种子为门诊锚点降级不参与门槛"
+  },
+  "cases": [
+    {
+      "case_id": "rx-001",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "3",
+          "qty_unit": "支",
+          "days": "3",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1",
+          "drug_class_note": "门诊一般患者麻醉注射剂"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "门(急)诊一般患者麻精注射剂1次常用量，3日量超限"
+    },
+    {
+      "case_id": "rx-002",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "15",
+          "qty_unit": "支",
+          "days": "15",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "癌症疼痛患者控缓释制剂≤15日常用量，合规"
+    },
+    {
+      "case_id": "rx-003",
+      "target_rule": "R7",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "5",
+          "qty_unit": "支",
+          "days": "30",
+          "freq_code": "qd",
+          "usage_text": "遵医嘱",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "用法用量不得用「遵医嘱」含糊字句"
+    },
+    {
+      "case_id": "rx-004",
+      "target_rule": "R8",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "皮试结果未注明",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第1项"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "需皮试药品未注明过敏试验及结果判定"
+    },
+    {
+      "case_id": "rx-005",
+      "target_rule": "R9",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第5项"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "同患同药重复给药"
+    },
+    {
+      "case_id": "rx-006",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-301>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "7",
+          "qty_unit": "支",
+          "days": "7",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "精二一般≤7日常用量，合规"
+    },
+    {
+      "case_id": "rx-007",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-301>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "14",
+          "qty_unit": "支",
+          "days": "14",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "精二超过7日常用量且未注明理由"
+    },
+    {
+      "case_id": "rx-008",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "临床诊断与适应症相符性存疑",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "待裁定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "适应症相符性需人工复核（门诊锚点）"
+    },
+    {
+      "case_id": "rx-009",
+      "target_rule": "R12",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-09>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第四十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "超常处方3次以上且无正当理由"
+    },
+    {
+      "case_id": "rx-010",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "种子（取自 domain/cases/prescription_review_cases.json，门诊锚点）",
+      "annotators": [
+        "种子案例，保留原始 case_id"
+      ],
+      "scoring_scope": "anchor",
+      "note": "住院麻醉药品逐日开具1日常用量，合规"
+    },
+    {
+      "case_id": "G-001",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "3",
+          "qty_unit": "支",
+          "days": "3",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "麻醉 3 日 3 支，超限"
+    },
+    {
+      "case_id": "G-002",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "2",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "逐日但 2 支，超 1 日常量"
+    },
+    {
+      "case_id": "G-003",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-103>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "5",
+          "qty_unit": "支",
+          "days": "5",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-103>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "第一类精神药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "精一 5 日"
+    },
+    {
+      "case_id": "G-004",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-104>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "4",
+          "qty_unit": "支",
+          "days": "2",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-104>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "麻醉 2 日 4 支"
+    },
+    {
+      "case_id": "G-005",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "麻精 1 日 1 支，合规"
+    },
+    {
+      "case_id": "G-006",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-103>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-103>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "第一类精神药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "精一 1 日常量"
+    },
+    {
+      "case_id": "G-007",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-104>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-104>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "麻醉逐日开具"
+    },
+    {
+      "case_id": "G-008",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-999>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "药品码目录未命中，不默认合规"
+    },
+    {
+      "case_id": "G-009",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "2",
+          "qty_unit": "支",
+          "days": "",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "天数缺失"
+    },
+    {
+      "case_id": "G-010",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "数量缺失"
+    },
+    {
+      "case_id": "G-011",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-102>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-102>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v2"
+        },
+        "context": {
+          "catalog_versions": [
+            "v1",
+            "v2"
+          ]
+        }
+      },
+      "expected_verdict": "待裁定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "语义",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "目录版本冲突，交语义层"
+    },
+    {
+      "case_id": "G-012",
+      "target_rule": "R1",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "待裁定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第二十五条"
+      },
+      "expected_layer": "语义",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "剂量单位口径需语义判断"
+    },
+    {
+      "case_id": "G-013",
+      "target_rule": "R3",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "3",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第五十一条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "专册缺规格"
+    },
+    {
+      "case_id": "G-014",
+      "target_rule": "R3",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "2",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第五十一条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "专册缺发药日期"
+    },
+    {
+      "case_id": "G-015",
+      "target_rule": "R3",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第五十一条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "品种规格数量日期齐"
+    },
+    {
+      "case_id": "G-016",
+      "target_rule": "R3",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-103>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-103>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "第一类精神药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第五十一条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "精一专册字段齐"
+    },
+    {
+      "case_id": "G-017",
+      "target_rule": "R3",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-999>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第五十一条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "目录未命中，无法确认是否麻精"
+    },
+    {
+      "case_id": "G-018",
+      "target_rule": "R3",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "",
+          "qty_unit": "",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第五十一条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "数量与单位都缺，无法比对登记"
+    },
+    {
+      "case_id": "G-019",
+      "target_rule": "R4",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "抗菌药物",
+          "antibiotic_level": "特殊使用级",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "ward_auth": {
+            "<WARD-A01>": [
+              "非限制使用级",
+              "限制使用级"
+            ]
+          }
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "医疗质量安全核心制度要点",
+        "doc_no": "国卫医发〔2018〕8号",
+        "clause": "十六、抗菌药物分级管理制度"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "特殊使用级但科室无授权"
+    },
+    {
+      "case_id": "G-020",
+      "target_rule": "R4",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-202>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A02>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-202>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "抗菌药物",
+          "antibiotic_level": "限制使用级",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "ward_auth": {
+            "<WARD-A02>": [
+              "非限制使用级"
+            ]
+          }
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "医疗质量安全核心制度要点",
+        "doc_no": "国卫医发〔2018〕8号",
+        "clause": "十六、抗菌药物分级管理制度"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "限制级越权"
+    },
+    {
+      "case_id": "G-021",
+      "target_rule": "R4",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-203>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-203>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "抗菌药物",
+          "antibiotic_level": "非限制使用级",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "ward_auth": {
+            "<WARD-A01>": [
+              "非限制使用级"
+            ]
+          }
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "医疗质量安全核心制度要点",
+        "doc_no": "国卫医发〔2018〕8号",
+        "clause": "十六、抗菌药物分级管理制度"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "非限制级"
+    },
+    {
+      "case_id": "G-022",
+      "target_rule": "R4",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-B01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "抗菌药物",
+          "antibiotic_level": "特殊使用级",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "ward_auth": {
+            "<WARD-B01>": [
+              "特殊使用级"
+            ]
+          }
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "医疗质量安全核心制度要点",
+        "doc_no": "国卫医发〔2018〕8号",
+        "clause": "十六、抗菌药物分级管理制度"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "特殊级但科室有授权"
+    },
+    {
+      "case_id": "G-023",
+      "target_rule": "R4",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-204>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-204>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "抗菌药物",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "ward_auth": {
+            "<WARD-A01>": [
+              "非限制使用级"
+            ]
+          }
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "医疗质量安全核心制度要点",
+        "doc_no": "国卫医发〔2018〕8号",
+        "clause": "十六、抗菌药物分级管理制度"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "目录无分级字段"
+    },
+    {
+      "case_id": "G-024",
+      "target_rule": "R4",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-X99>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "抗菌药物",
+          "antibiotic_level": "特殊使用级",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "ward_auth": {}
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "医疗质量安全核心制度要点",
+        "doc_no": "国卫医发〔2018〕8号",
+        "clause": "十六、抗菌药物分级管理制度"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "科室授权台账查不到，不默认无授权也不默认有"
+    },
+    {
+      "case_id": "G-025",
+      "target_rule": "R5",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "roster": {
+            "<DOCTOR-01>": "普通处方权"
+          }
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第三条（三）"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "麻醉药无麻醉处方权"
+    },
+    {
+      "case_id": "G-026",
+      "target_rule": "R5",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-02>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "抗菌药物",
+          "antibiotic_level": "特殊使用级",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "roster": {
+            "<DOCTOR-02>": "普通处方权"
+          }
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第三条（三）"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "特殊使用级抗菌无处方权"
+    },
+    {
+      "case_id": "G-027",
+      "target_rule": "R5",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-03>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "roster": {
+            "<DOCTOR-03>": "麻醉药品处方权"
+          }
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第三条（三）"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "有麻醉处方权"
+    },
+    {
+      "case_id": "G-028",
+      "target_rule": "R5",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-901>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-04>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-901>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "普通药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "roster": {
+            "<DOCTOR-04>": "普通处方权"
+          }
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第三条（三）"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "普通药普通处方权"
+    },
+    {
+      "case_id": "G-029",
+      "target_rule": "R5",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-99>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "麻醉药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "roster": {}
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第三条（三）"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "医师不在名录，查不到即不可判定"
+    },
+    {
+      "case_id": "G-030",
+      "target_rule": "R5",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-301>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-05>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-301>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "第二类精神药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "roster": {
+            "<DOCTOR-05>": "表述含混"
+          }
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第三条（三）"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "权限范围表述歧义"
+    },
+    {
+      "case_id": "G-031",
+      "target_rule": "R7",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "遵医嘱",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "禁「遵医嘱」"
+    },
+    {
+      "case_id": "G-032",
+      "target_rule": "R7",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "9",
+          "qty_unit": "支",
+          "days": "10",
+          "freq_code": "qd",
+          "usage_text": "自用，超量",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "「自用」且超量未注明原因"
+    },
+    {
+      "case_id": "G-033",
+      "target_rule": "R7",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "口服 0.5g 每日三次",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "用法清楚"
+    },
+    {
+      "case_id": "G-034",
+      "target_rule": "R7",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "3",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 20mg qd（超量已注明原因：术后镇痛）",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "超量已注明原因"
+    },
+    {
+      "case_id": "G-035",
+      "target_rule": "R7",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "用法用量字段空"
+    },
+    {
+      "case_id": "G-036",
+      "target_rule": "R8",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-401>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-401>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "普通药品",
+          "antibiotic_level": "",
+          "skin_test_required": true,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "skin_test": {
+            "<DRUG-401>": "v1"
+          }
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第1项"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "需皮试但无结果"
+    },
+    {
+      "case_id": "G-037",
+      "target_rule": "R8",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-402>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "未做皮试",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-402>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "普通药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "skin_test": {
+            "<DRUG-402>": "v1"
+          }
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第1项"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "皮试清单命中但无结果"
+    },
+    {
+      "case_id": "G-038",
+      "target_rule": "R8",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-401>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "皮试阴性",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-401>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "普通药品",
+          "antibiotic_level": "",
+          "skin_test_required": true,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "skin_test": {
+            "<DRUG-401>": "v1"
+          }
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第1项"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "皮试阴性"
+    },
+    {
+      "case_id": "G-039",
+      "target_rule": "R8",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-901>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-901>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "普通药品",
+          "antibiotic_level": "",
+          "skin_test_required": false,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "skin_test": {}
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第1项"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "不需皮试"
+    },
+    {
+      "case_id": "G-040",
+      "target_rule": "R8",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-403>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "catalog": {
+          "drug_code": "<DRUG-403>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "drug_class": "普通药品",
+          "antibiotic_level": "",
+          "skin_test_required": true,
+          "catalog_version": "v1"
+        },
+        "context": {
+          "skin_test": {},
+          "skin_test_version_conflict": true
+        }
+      },
+      "expected_verdict": "不可判定",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第1项"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "皮试清单版本缺失"
+    },
+    {
+      "case_id": "G-041",
+      "target_rule": "R9",
+      "input": {
+        "row": {
+          "encounter_no": "<ENC-X>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1g",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉滴注",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "peer_rows": [
+            {
+              "encounter_no": "<ENC-X>",
+              "order_no": "<ORDER-041B>",
+              "drug_code": "<DRUG-201>",
+              "drug_name": "示例药品（占位）",
+              "spec": "1g",
+              "dose": "10",
+              "dose_unit": "mg",
+              "route": "静脉滴注",
+              "qty": "1",
+              "qty_unit": "支",
+              "days": "1",
+              "freq_code": "qd",
+              "usage_text": "静脉注射 10mg qd",
+              "order_time": "2026-11-21 08:02",
+              "doctor_code": "<DOCTOR-01>",
+              "ward_code": "<WARD-A01>",
+              "remark": "示例占位",
+              "source_row_no": 3,
+              "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+            }
+          ]
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第5项"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "同患同药同规格同途径时间窗内重复"
+    },
+    {
+      "case_id": "G-042",
+      "target_rule": "R9",
+      "input": {
+        "row": {
+          "encounter_no": "<ENC-Y>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-203>",
+          "drug_name": "示例药品（占位）",
+          "spec": "0.5g",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "口服",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "peer_rows": [
+            {
+              "encounter_no": "<ENC-Y>",
+              "order_no": "<ORDER-042B>",
+              "drug_code": "<DRUG-203>",
+              "drug_name": "示例药品（占位）",
+              "spec": "0.5g",
+              "dose": "10",
+              "dose_unit": "mg",
+              "route": "口服",
+              "qty": "1",
+              "qty_unit": "支",
+              "days": "1",
+              "freq_code": "qd",
+              "usage_text": "静脉注射 10mg qd",
+              "order_time": "2026-11-21 09:10",
+              "doctor_code": "<DOCTOR-01>",
+              "ward_code": "<WARD-A01>",
+              "remark": "示例占位",
+              "source_row_no": 3,
+              "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+            }
+          ]
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第5项"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "时间窗内重复"
+    },
+    {
+      "case_id": "G-043",
+      "target_rule": "R9",
+      "input": {
+        "row": {
+          "encounter_no": "<ENC-X>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-201>",
+          "drug_name": "示例药品（占位）",
+          "spec": "2g",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉滴注",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "peer_rows": [
+            {
+              "encounter_no": "<ENC-X>",
+              "order_no": "<ORDER-0001>",
+              "drug_code": "<DRUG-201>",
+              "drug_name": "示例药品（占位）",
+              "spec": "1g",
+              "dose": "10",
+              "dose_unit": "mg",
+              "route": "静脉滴注",
+              "qty": "1",
+              "qty_unit": "支",
+              "days": "1",
+              "freq_code": "qd",
+              "usage_text": "静脉注射 10mg qd",
+              "order_time": "2026-11-21 07:10",
+              "doctor_code": "<DOCTOR-01>",
+              "ward_code": "<WARD-A01>",
+              "remark": "示例占位",
+              "source_row_no": 3,
+              "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+            }
+          ]
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第5项"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "不同规格，复合键不同"
+    },
+    {
+      "case_id": "G-044",
+      "target_rule": "R9",
+      "input": {
+        "row": {
+          "encounter_no": "<ENC-Y>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-203>",
+          "drug_name": "示例药品（占位）",
+          "spec": "0.5g",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "口服",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:00",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "peer_rows": [
+            {
+              "encounter_no": "<ENC-Y>",
+              "order_no": "<ORDER-0001>",
+              "drug_code": "<DRUG-203>",
+              "drug_name": "示例药品（占位）",
+              "spec": "0.5g",
+              "dose": "10",
+              "dose_unit": "mg",
+              "route": "口服",
+              "qty": "1",
+              "qty_unit": "支",
+              "days": "1",
+              "freq_code": "qd",
+              "usage_text": "静脉注射 10mg qd",
+              "order_time": "2026-11-20 07:00",
+              "doctor_code": "<DOCTOR-01>",
+              "ward_code": "<WARD-A01>",
+              "remark": "示例占位",
+              "source_row_no": 3,
+              "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+            }
+          ]
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 适宜性审核第5项"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "跨时间窗，>1 天不算重复"
+    },
+    {
+      "case_id": "G-045",
+      "target_rule": "R12",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-07>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "abnormal_count": 3,
+          "justification": ""
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第四十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "超常 3 次且无正当理由"
+    },
+    {
+      "case_id": "G-046",
+      "target_rule": "R12",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-08>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "abnormal_count": 5,
+          "justification": "   "
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第四十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "超常 5 次无正当理由"
+    },
+    {
+      "case_id": "G-047",
+      "target_rule": "R12",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-07>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "abnormal_count": 2,
+          "justification": ""
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第四十五条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "2 次未达阈值"
+    },
+    {
+      "case_id": "G-048",
+      "target_rule": "R12",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-08>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "abnormal_count": 4,
+          "justification": "重症抢救用量增加"
+        }
+      },
+      "expected_verdict": "待裁定",
+      "expected_basis": {
+        "doc": "《处方管理办法》",
+        "doc_no": "卫生部令第53号",
+        "clause": "第四十五条"
+      },
+      "expected_layer": "语义",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "正当理由是否成立属语义判断"
+    },
+    {
+      "case_id": "G-049",
+      "target_rule": "R13",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "缺后记签章（医师编码）"
+    },
+    {
+      "case_id": "G-050",
+      "target_rule": "R13",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "缺前记日期"
+    },
+    {
+      "case_id": "G-051",
+      "target_rule": "R13",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "前记正文后记字段齐全"
+    },
+    {
+      "case_id": "G-052",
+      "target_rule": "R13",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-901>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-06>",
+          "ward_code": "<WARD-A01>",
+          "remark": "示例占位",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "处方审核规则体系",
+        "doc_no": "国卫办医发〔2018〕14号配套执行口径",
+        "clause": "§1 规范性审核"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "必填字段齐全"
+    },
+    {
+      "case_id": "G-053",
+      "target_rule": "R14",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "严重用药错误（示例占位）",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "severity": "严重",
+          "upstream_hit": true
+        }
+      },
+      "expected_verdict": "拦截",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第七条"
+      },
+      "expected_layer": "规则",
+      "is_negative": false,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "严重不合理用药 → 拒绝调配"
+    },
+    {
+      "case_id": "G-054",
+      "target_rule": "R14",
+      "input": {
+        "row": {
+          "encounter_no": "<ENCOUNTER-0001>",
+          "order_no": "<ORDER-0001>",
+          "drug_code": "<DRUG-101>",
+          "drug_name": "示例药品（占位）",
+          "spec": "1ml:10mg",
+          "dose": "10",
+          "dose_unit": "mg",
+          "route": "静脉注射",
+          "qty": "1",
+          "qty_unit": "支",
+          "days": "1",
+          "freq_code": "qd",
+          "usage_text": "静脉注射 10mg qd",
+          "order_time": "2026-11-21 07:10",
+          "doctor_code": "<DOCTOR-01>",
+          "ward_code": "<WARD-A01>",
+          "remark": "轻微提示（示例占位）",
+          "source_row_no": 3,
+          "raw_row": "<ORDER-0001>|示例药品（占位）|1|1"
+        },
+        "context": {
+          "severity": "轻微",
+          "upstream_hit": false
+        }
+      },
+      "expected_verdict": "不拦截",
+      "expected_basis": {
+        "doc": "医疗机构处方审核规范",
+        "doc_no": "国卫办医发〔2018〕14号",
+        "clause": "第七条"
+      },
+      "expected_layer": "规则",
+      "is_negative": true,
+      "source": "人工手写标注 · 待院内药师复核",
+      "annotators": [
+        "人工手写标注 · 待院内药师复核"
+      ],
+      "scoring_scope": "inpatient",
+      "note": "轻微 → 提示不拦截"
+    }
+  ]
+}

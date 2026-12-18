@@ -1,0 +1,180 @@
+# 规则包 v1 · 依据逐条来自 spec.md §3（已用 cf_corpus 读原文核对）
+version: 1
+institution_confirmed: false
+rules:
+  - id: R1
+    name: 住院患者麻醉/精一药品逐日开具且每张处方为1日常量
+    basis:
+      doc: 《处方管理办法》
+      doc_no: 卫生部令第53号
+      clause: 第二十五条
+      quote: 为住院患者开具的麻醉药品和第一类精神药品处方应当逐日开具，每张处方为1日常用量。
+    operator: 分级目录查表 + days/qty 数值比较
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R2
+    name: 麻精药品处方调配人核对人双签并登记
+    basis:
+      doc: 麻醉药品和精神药品管理条例
+      doc_no: 国务院令第442号(2024修订)
+      clause: 第四十条第二款
+      quote: 麻醉药品和精神药品处方调配人、核对人应当仔细核对，签署姓名，并予以登记；对不符合规定的，应当拒绝发药。
+    operator: 双签字段存在性 + 登记字段完整性
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R3
+    name: 麻精药品消耗量专册登记
+    basis:
+      doc: 《处方管理办法》
+      doc_no: 卫生部令第53号
+      clause: 第五十一条
+      quote: 医疗机构应当根据麻醉药品和精神药品处方开具情况，按照麻醉药品和精神药品品种、规格对其消耗量进行专册登记，登记内容包括发药日期、患者姓名、用药数量。专册保存期限为3年。
+    operator: 品种×规格分组 + 数量 + 日期窗
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R4
+    name: 抗菌药物三级分级 + 科室授权
+    basis:
+      doc: 医疗质量安全核心制度要点
+      doc_no: 国卫医发〔2018〕8号
+      clause: 十六、抗菌药物分级管理制度
+      quote: 抗菌药物分为非限制使用级、限制使用级与特殊使用级三级。
+    operator: 分级目录 join + 科室授权名录 join
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R5
+    name: 麻精毒放射抗菌须有相应处方权
+    basis:
+      doc: 医疗机构处方审核规范
+      doc_no: 国卫办医发〔2018〕14号
+      clause: 第三条（三）
+      quote: 审核处方医师是否根据《处方管理办法》在执业地点取得相应的处方权。
+    operator: 医师资格名录 join + 用药类别集合判定
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R6
+    name: 病区用药医嘱单须经审核通过方可收费调配
+    basis:
+      doc: 医疗机构处方审核规范
+      doc_no: 国卫办医发〔2018〕14号
+      clause: 第二条、第四条
+      quote: 审核的处方包括纸质处方、电子处方和医疗机构病区用药医嘱单。
+    operator: 流程门控（本产品为审核辅助，不代替药师放行）
+    decidable: true
+    severity: 提示
+    institution_confirmed: false
+  - id: R7
+    name: 用法用量表述清楚不得遵医嘱自用
+    basis:
+      doc: 处方审核规则体系
+      doc_no: 国卫办医发〔2018〕14号配套执行口径
+      clause: §1 规范性审核
+      quote: 药品用法用量应当按照药品说明书规定的常规用法用量使用，不得使用「遵医嘱」「自用」等含糊不清字句。
+    operator: 字面匹配 + 数值比较
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R8
+    name: 须皮试药品注明过敏试验及结果判定
+    basis:
+      doc: 处方审核规则体系
+      doc_no: 国卫办医发〔2018〕14号配套执行口径
+      clause: §1 适宜性审核第1项
+      quote: 规定必须做皮试的药品，处方医师是否注明过敏试验及结果的判定。
+    operator: 皮试清单 join + 字段存在性
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R9
+    name: 重复给药
+    basis:
+      doc: 处方审核规则体系
+      doc_no: 国卫办医发〔2018〕14号配套执行口径
+      clause: §1 适宜性审核第5项
+      quote: 是否有重复给药现象。
+    operator: (encounter_no, drug_code, spec, route) 复合键 + 时间窗去重
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R10
+    name: 处方用药与临床诊断相符性
+    basis:
+      doc: 处方审核规则体系
+      doc_no: 国卫办医发〔2018〕14号配套执行口径
+      clause: §1 适宜性审核第2项
+      quote: 处方用药与临床诊断的相符性。
+    operator: 不可判定（说明书适应症库未收录）→ 并排展示
+    decidable: false
+    severity: 待裁定
+    institution_confirmed: false
+  - id: R11
+    name: 潜在临床意义相互作用与配伍禁忌
+    basis:
+      doc: 处方审核规则体系
+      doc_no: 国卫办医发〔2018〕14号配套执行口径
+      clause: §1 适宜性审核第6项
+      quote: 是否有潜在临床意义的药物相互作用和配伍禁忌。
+    operator: 不可判定（厂商授权数据资产）→ 只提示核对
+    decidable: false
+    severity: 待裁定
+    institution_confirmed: false
+  - id: R12
+    name: 超常处方3次以上且无正当理由
+    basis:
+      doc: 《处方管理办法》
+      doc_no: 卫生部令第53号
+      clause: 第四十五条
+      quote: 医疗机构应当对出现超常处方3次以上且无正当理由的医师提出警告，限制其处方权。
+    operator: 滑动窗口计数 + 正当理由字段存在性
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R13
+    name: 病区用药医嘱单规范性
+    basis:
+      doc: 处方审核规则体系
+      doc_no: 国卫办医发〔2018〕14号配套执行口径
+      clause: §1 规范性审核
+      quote: 前记（机构/科别/临床诊断/日期）、正文（药品名称/剂型/数量/用法用量）、后记（签章）。
+    operator: 必填字段存在性
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R14
+    name: 严重不合理用药拒绝调配
+    basis:
+      doc: 医疗机构处方审核规范
+      doc_no: 国卫办医发〔2018〕14号
+      clause: 第七条
+      quote: 审核结果发现严重不合理用药或者用药错误，应当拒绝调剂，及时告知处方医师，并记录、报告。
+    operator: 严重度分级 → 处置分支
+    decidable: true
+    severity: 阻断
+    institution_confirmed: false
+  - id: R15
+    name: 药师是处方审核第一责任人
+    basis:
+      doc: 医疗机构处方审核规范
+      doc_no: 国卫办医发〔2018〕14号
+      clause: 第六条
+      quote: 药师是处方审核工作的第一责任人。
+    operator: 责任边界（产品不代替药师签字）
+    decidable: true
+    severity: 提示
+    institution_confirmed: false
+  - id: R16
+    name: 审方规则须由医疗机构制定或审核确认
+    basis:
+      doc: 医疗机构处方审核规范
+      doc_no: 国卫办医发〔2018〕14号
+      clause: 第八条
+      quote: 医疗机构应当制定或者审核确认本机构处方审核规则，并有明确的临床用药依据来源。
+    operator: 规则包版本 + 机构确认状态
+    decidable: true
+    severity: 提示
+    institution_confirmed: false

@@ -1,0 +1,39 @@
+# 环境与凭据
+.env
+.env.*
+venv/
+.venv/
+
+# 运行时产物
+data/
+logs/
+out/
+*.log
+*.tmp
+*.temp
+*.sqlite
+*.sqlite3
+*.db
+
+# 缓存与构建产物
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store
+
+# round 元数据（不属于产品代码）
+score.json
+
+# 注意：qrcode.jpg 属于产品 README 关注区块的引用资源，**不得**排除

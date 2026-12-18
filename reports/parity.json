@@ -1,0 +1,16 @@
+{
+  "baseline_count": 5,
+  "compressed_count": 5,
+  "common": 5,
+  "agreement": 1.0,
+  "threshold": 0.95,
+  "passed": true,
+  "missed": [],
+  "extra": [],
+  "reasons": {
+    "门控误跳": [],
+    "密度误判": [],
+    "取回失败": [],
+    "语义层差异": []
+  }
+}

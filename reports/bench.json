@@ -1,0 +1,16 @@
+{
+  "input_rows": 1000,
+  "gated_out_rows": 93,
+  "verdict_rows": 1670,
+  "elapsed_ms": 78,
+  "agreement": 1.0,
+  "manual_baseline_ms_measured": 6000000,
+  "product_ms_measured": 78,
+  "speedup_measured": 76923.08,
+  "recall_measured": 1.0,
+  "false_positive_measured": 0,
+  "missed_measured": 0,
+  "net_gain_measured": 21,
+  "estimate_from_ideas": "人工基线按 ideas.md 每行约 6 秒假设外推（manual_baseline_ms_measured / speedup_measured 为外推值，非人工秒表实测），30–40 分钟为流程估算；估算不进结论行",
+  "conclusion": "本轮实测：1000 行批次端到端 78 ms，门控跳过 93 行，判定条目 1670 条，压缩 vs 不压缩一致率 100.00%，规则层召回 100.00% / 误报 0 / 漏判 0 / 净增量 21。"
+}
